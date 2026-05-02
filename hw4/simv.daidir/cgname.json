@@ -1,0 +1,38 @@
+{
+    "std": [
+        "std",
+        "reYIK",
+        "module",
+        1
+    ],
+    "mem_pkg": [
+        "mem_pkg",
+        "B3GI2",
+        "module",
+        2
+    ],
+    "mem_if": [
+        "mem_if",
+        "CVSsc",
+        "module",
+        3
+    ],
+    "mem_test": [
+        "mem_test",
+        "d1YpR",
+        "module",
+        4
+    ],
+    "top": [
+        "top",
+        "Emx8S",
+        "module",
+        5
+    ],
+    "...MASTER...": [
+        "SIM",
+        "amcQw",
+        "module",
+        6
+    ]
+}

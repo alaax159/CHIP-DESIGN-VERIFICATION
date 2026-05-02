@@ -1,0 +1,42 @@
+Command: /home/st49/HW2/./simv -l run.log
+Chronologic VCS simulator copyright 1991-2022
+Contains Synopsys proprietary information.
+Compiler version T-2022.06-SP2_Full64; Runtime version T-2022.06-SP2_Full64;  Apr 12 00:11 2026
+*Verdi* Loading libsscore_vcs202206.so
+FSDB Dumper for VCS, Release Verdi_T-2022.06-SP2, Linux x86_64/64bit, 11/22/2022
+(C) 1996 - 2022 by Synopsys, Inc.
+*Verdi* FSDB WARNING: The FSDB file already exists. Overwriting the FSDB file may crash the programs that are using this file.
+*Verdi* : Create FSDB file 'waves.fsdb'
+*Verdi* : Begin traversing the scope (my_mem_tb), layer (0).
+*Verdi* : End of traversing.
+=== Using seed = 32 ===
+=== WRITE PHASE ===
+  WRITE [0]: addr=0x837b  data=0xfb  parity=1
+  WRITE [1]: addr=0x1f33  data=0x19  parity=1
+  WRITE [2]: addr=0x70d4  data=0x22  parity=0
+  WRITE [3]: addr=0xaa1f  data=0x8b  parity=0
+  WRITE [4]: addr=0xbab1  data=0x7d  parity=0
+  WRITE [5]: addr=0x18b8  data=0x18  parity=0
+=== READ PHASE (reverse order) ===
+  READ  [5]: addr=0x18b8  data=0x18  PASS
+  READ  [4]: addr=0xbab1  data=0x7d  PASS
+  READ  [3]: addr=0xaa1f  data=0x8b  PASS
+  READ  [2]: addr=0x70d4  data=0x22  PASS
+  READ  [1]: addr=0x1f33  data=0x19  PASS
+  READ  [0]: addr=0x837b  data=0xfb  PASS
+
+=== data_read_queue contents ===
+  data_read_queue[0] = 0x18
+  data_read_queue[1] = 0x7d
+  data_read_queue[2] = 0x8b
+  data_read_queue[3] = 0x22
+  data_read_queue[4] = 0x19
+  data_read_queue[5] = 0xfb
+
+=== Error Counter = 0 ===
+$finish called from file "./verif/mem_tb.sv", line 123.
+$finish at simulation time                  156
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 156
+CPU Time:      0.430 seconds;       Data structure size:   0.0Mb
+Sun Apr 12 00:11:24 2026

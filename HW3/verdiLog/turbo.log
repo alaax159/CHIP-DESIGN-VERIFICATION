@@ -1,0 +1,42 @@
+Command Line: /usr/synopsys/verdi/T-2022.06-SP2/platform/LINUXAMD64/bin/Novas -ssf waves.fsdb
+uname(Linux synopsys.stbzu.edu 3.10.0-1160.83.1.el7.x86_64 #1 SMP Mon Dec 19 10:44:06 UTC 2022 x86_64)
+type= DS_SIGNAL element= 9 field= 2
+VERILOG adder_tb
+VERILOG clk
+-----
+second field= signal
+VERILOG adder_tb
+VERILOG in1[7:0]
+-----
+second field= signal
+VERILOG adder_tb
+VERILOG in2[7:0]
+-----
+second field= signal
+VERILOG adder_tb
+VERILOG reset
+-----
+second field= signal
+VERILOG adder_tb
+VERILOG sum[8:0]
+-----
+second field= signal
+VERILOG adder_tb
+VERILOG in_q1[7:0]
+-----
+second field= signal
+VERILOG adder_tb
+VERILOG in_q2[7:0]
+-----
+second field= signal
+VERILOG adder_tb
+VERILOG out_q[8:0]
+-----
+second field= signal
+VERILOG adder_tb
+VERILOG expected_q[8:0]
+-----
+second field= signal
+type= DS_STRING
+clk in1[7:0] in2[7:0] reset sum[8:0] in_q1[7:0] in_q2[7:0] out_q[8:0] expected_q[8:0]
+au time 309.351918 8.544594 4.538024 delta 303521792 303521792 total 852189184 852189184

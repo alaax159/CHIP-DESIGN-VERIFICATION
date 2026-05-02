@@ -1,0 +1,126 @@
+module my_mem_tb;
+
+    // --- DUT signals -----------------------------------------------
+    logic        clk;
+    logic        write;
+    logic        read;
+    logic [7:0]  data_in;
+    logic [15:0] address;
+    logic [8:0]  data_out;
+
+    // --- DUT instantiation -----------------------------------------
+    my_mem dut (
+        .clk      (clk),
+        .write    (write),
+        .read     (read),
+        .data_in  (data_in),
+        .address  (address),
+        .data_out (data_out)
+    );
+
+    // --- Clock generation: 10ns period -----------------------------
+    initial clk = 0;
+    always #5 clk = ~clk;
+
+    // --- Wave dump -------------------------------------------------
+    initial begin
+        $fsdbDumpfile("waves.fsdb");
+        $fsdbDumpvars(0, my_mem_tb);
+    end
+
+    // --- Test arrays / structures ----------------------------------
+    logic [15:0] address_array[];
+    logic [7:0]  data_to_write_array[];
+    logic [7:0]  data_read_expect_assoc [logic [15:0]];
+    logic [7:0]  data_read_queue[$];
+
+    int error_counter = 0;
+
+    // --- Seed -------------------------------------------------------
+    int unsigned SEED = 32;   // ? change this value to get different sequences
+
+    // --- Main test -------------------------------------------------
+    initial begin
+
+        // Initialise control signals
+        write    = 0;
+        read     = 0;
+        data_in  = 0;
+        address  = 0;
+
+        // Seed the RNG
+        void'($urandom(SEED));
+        $display("=== Using seed = %0d ===", SEED);
+
+        // Allocate dynamic arrays
+        address_array       = new[6];
+        data_to_write_array = new[6];
+
+        // -- Fill arrays with random values --------------------------
+        for (int i = 0; i < 6; i++) begin
+            address_array[i]       = $urandom;
+            data_to_write_array[i] = $urandom;
+        end
+
+        // -- 6 Writes ------------------------------------------------
+        $display("=== WRITE PHASE ===");
+        for (int i = 0; i < 6; i++) begin
+            @(negedge clk);
+            write    = 1;
+            read     = 0;
+            address  = address_array[i];
+            data_in  = data_to_write_array[i];
+
+            @(posedge clk);
+            #1;
+
+            data_read_expect_assoc[address_array[i]] = data_to_write_array[i];
+
+            $display("  WRITE [%0d]: addr=0x%04h  data=0x%02h  parity=%0b",
+                     i, address_array[i], data_to_write_array[i],
+                     ^data_to_write_array[i]);
+        end
+
+        write = 0;
+        @(negedge clk);
+
+        // -- 6 Reads in REVERSE order --------------------------------
+        $display("=== READ PHASE (reverse order) ===");
+        for (int i = 5; i >= 0; i--) begin
+            @(negedge clk);
+            read    = 1;
+            write   = 0;
+            address = address_array[i];
+
+            @(posedge clk);
+            #1;
+
+            data_read_queue.push_back(data_out[7:0]);
+
+            if (data_out[7:0] !== data_read_expect_assoc[address_array[i]]) begin
+                $display("  ERROR [%0d]: addr=0x%04h  got=0x%02h  expected=0x%02h",
+                         i, address_array[i],
+                         data_out[7:0],
+                         data_read_expect_assoc[address_array[i]]);
+                error_counter++;
+            end else begin
+                $display("  READ  [%0d]: addr=0x%04h  data=0x%02h  PASS",
+                         i, address_array[i], data_out[7:0]);
+            end
+        end
+
+        read = 0;
+
+        // -- Traverse data_read_queue and print ----------------------
+        $display("\n=== data_read_queue contents ===");
+        foreach (data_read_queue[i])
+            $display("  data_read_queue[%0d] = 0x%02h", i, data_read_queue[i]);
+
+        // -- Print error counter --------------------------------------
+        $display("\n=== Error Counter = %0d ===", error_counter);
+
+        #20;
+        $finish;
+    end
+
+endmodule

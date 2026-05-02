@@ -1,0 +1,26 @@
+simSetSimulator "-vcssv" -exec "/home/st49/HW2/simv" -args
+debImport "-dbdir" "/home/st49/HW2/simv.daidir"
+debLoadSimResult /home/st49/HW2/waves.fsdb
+wvCreateWindow
+verdiWindowResize -win $_Verdi_1 "651" "1049" "900" "700"
+verdiSetActWin -dock widgetDock_MTB_SOURCE_TAB_1
+verdiWindowResize -win $_Verdi_1 "726" "974" "1478" "700"
+srcHBSelect "my_mem_tb" -win $_nTrace1
+srcSetScope "my_mem_tb" -delim "." -win $_nTrace1
+srcHBSelect "my_mem_tb" -win $_nTrace1
+verdiSetActWin -dock widgetDock_<Inst._Tree>
+srcHBSelect "my_mem_tb" -win $_nTrace1
+srcHBAddObjectToWave -clipboard
+wvDrop -win $_nWave2
+srcHBSelect "my_mem_tb.dut" -win $_nTrace1
+srcHBSelect "my_mem_tb" -win $_nTrace1
+srcDeselectAll -win $_nTrace1
+srcDeselectAll -win $_nTrace1
+verdiSetActWin -dock widgetDock_MTB_SOURCE_TAB_1
+srcDeselectAll -win $_nTrace1
+srcSelect -signal "clk" -line 4 -pos 1 -win $_nTrace1
+srcDeselectAll -win $_nTrace1
+srcSelect -signal "write" -line 5 -pos 1 -win $_nTrace1
+srcDeselectAll -win $_nTrace1
+srcSelect -signal "clk" -line 4 -pos 1 -win $_nTrace1
+debExit

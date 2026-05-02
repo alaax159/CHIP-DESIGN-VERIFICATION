@@ -1,0 +1,2 @@
+./design/mem.sv
+./verif/mem_tb.sv

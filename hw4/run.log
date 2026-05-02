@@ -1,0 +1,59 @@
+Command: /home/st49/hw4/./simv -l run.log
+Chronologic VCS simulator copyright 1991-2022
+Contains Synopsys proprietary information.
+Compiler version T-2022.06-SP2_Full64; Runtime version T-2022.06-SP2_Full64;  Apr 28 21:43 2026
+*Verdi* Loading libsscore_vcs202206.so
+FSDB Dumper for VCS, Release Verdi_T-2022.06-SP2, Linux x86_64/64bit, 11/22/2022
+(C) 1996 - 2022 by Synopsys, Inc.
+*Verdi* : Create FSDB file 'waves.fsdb'
+*Verdi* : Begin traversing the scope (top), layer (0).
+*Verdi* : End of traversing.
+[50] ===== Test Start =====
+[50] GEN [0]  addr=0x98c6  data_in=0x80
+[50] GEN [1]  addr=0x98c6  data_in=0x80
+[50] GEN [2]  addr=0x98c6  data_in=0x80
+[50] GEN [3]  addr=0x98c6  data_in=0x80
+[50] GEN [4]  addr=0x98c6  data_in=0x80
+[50] GEN [5]  addr=0x98c6  data_in=0x80
+[50] GEN [6]  addr=0x98c6  data_in=0x80
+[50] GEN [7]  addr=0x98c6  data_in=0x80
+[50] GEN [8]  addr=0x98c6  data_in=0x80
+[50] GEN [9]  addr=0x98c6  data_in=0x80
+[350] DRV  addr=0x98c6  data_out=0x80
+[650] DRV  addr=0x98c6  data_out=0x80
+[950] DRV  addr=0x98c6  data_out=0x80
+[1250] DRV  addr=0x98c6  data_out=0x80
+[1550] DRV  addr=0x98c6  data_out=0x80
+[1850] DRV  addr=0x98c6  data_out=0x80
+[2150] DRV  addr=0x98c6  data_out=0x80
+[2450] DRV  addr=0x98c6  data_out=0x80
+[2750] DRV  addr=0x98c6  data_out=0x80
+[3050] DRV  addr=0x98c6  data_out=0x80
+[3050] READ  addr=0x98c6  data_out[7:0]=0x80  parity=1
+[3050] READ  addr=0x98c6  data_out[7:0]=0x80  parity=1
+[3050] READ  addr=0x98c6  data_out[7:0]=0x80  parity=1
+[3050] READ  addr=0x98c6  data_out[7:0]=0x80  parity=1
+[3050] READ  addr=0x98c6  data_out[7:0]=0x80  parity=1
+[3050] READ  addr=0x98c6  data_out[7:0]=0x80  parity=1
+[3050] READ  addr=0x98c6  data_out[7:0]=0x80  parity=1
+[3050] READ  addr=0x98c6  data_out[7:0]=0x80  parity=1
+[3050] READ  addr=0x98c6  data_out[7:0]=0x80  parity=1
+[3050] READ  addr=0x98c6  data_out[7:0]=0x80  parity=1
+[3050] PASS  addr=0x98c6  data=0x80
+[3050] PASS  addr=0x98c6  data=0x80
+[3050] PASS  addr=0x98c6  data=0x80
+[3050] PASS  addr=0x98c6  data=0x80
+[3050] PASS  addr=0x98c6  data=0x80
+[3050] PASS  addr=0x98c6  data=0x80
+[3050] PASS  addr=0x98c6  data=0x80
+[3050] PASS  addr=0x98c6  data=0x80
+[3050] PASS  addr=0x98c6  data=0x80
+[3050] PASS  addr=0x98c6  data=0x80
+[3050] ===== Total Errors: 0 =====
+[3050] ===== Test End =====
+$finish called from file "./verif/mem_test.sv", line 76.
+$finish at simulation time                 3050
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 3050
+CPU Time:      0.350 seconds;       Data structure size:   0.0Mb
+Tue Apr 28 21:43:49 2026
